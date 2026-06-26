@@ -1,0 +1,419 @@
+{
+  "moduleMetadata": {
+    "name": "todo-management",
+    "menuSequenceNumber": 1,
+    "defaultDataSource": "default",
+    "description": "",
+    "displayName": "Todo Management",
+    "isSystem": false,
+    "menuIconUrl": "",
+    "models": [
+      {
+        "singularName": "todoItem",
+        "pluralName": "todoItems",
+        "displayName": "Todo Item",
+        "description": "Tracks todo items",
+        "dataSource": "default",
+        "dataSourceType": "postgres",
+        "tableName": "todo_management_todo_item",
+        "isChild": false,
+        "parentModelUserKey": null,
+        "isSystem": false,
+        "enableSoftDelete": false,
+        "enableAuditTracking": false,
+        "draftPublishWorkflow": false,
+        "internationalisation": false,
+        "legacyTableType": "none",
+        "fields": [
+          {
+            "name": "title",
+            "displayName": "Title",
+            "description": null,
+            "type": "shortText",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": null,
+            "min": null,
+            "max": null,
+            "regexPattern": null,
+            "regexPatternNotMatchingErrorMsg": null,
+            "required": true,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "isUserKey": false,
+            "enableAuditTracking": false,
+            "isPrimaryKey": false
+          },
+          {
+            "name": "description",
+            "displayName": "Description",
+            "description": null,
+            "type": "longText",
+            "ormType": "text",
+            "isSystem": false,
+            "regexPattern": null,
+            "regexPatternNotMatchingErrorMsg": null,
+            "defaultValue": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "dueDate",
+            "displayName": "Due Date",
+            "description": null,
+            "type": "date",
+            "ormType": "date",
+            "isSystem": false,
+            "defaultValue": null,
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false
+          },
+          {
+            "name": "priority",
+            "displayName": "Priority",
+            "description": null,
+            "type": "selectionStatic",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": "medium",
+            "selectionStaticValues": [
+              "low:Low",
+              "medium:Medium",
+              "high:High"
+            ],
+            "selectionValueType": "string",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false,
+            "isMultiSelect": false
+          },
+          {
+            "name": "status",
+            "displayName": "Status",
+            "description": null,
+            "type": "selectionStatic",
+            "ormType": "varchar",
+            "isSystem": false,
+            "defaultValue": "pending",
+            "selectionStaticValues": [
+              "pending:Pending",
+              "inProgress:In Progress",
+              "completed:Completed"
+            ],
+            "selectionValueType": "string",
+            "required": false,
+            "unique": false,
+            "index": false,
+            "private": false,
+            "encrypt": false,
+            "encryptionType": null,
+            "decryptWhen": null,
+            "columnName": null,
+            "enableAuditTracking": false,
+            "isMultiSelect": false
+          }
+        ],
+        "moduleUserKey": "todo-management"
+      }
+    ]
+  },
+  "roles": [],
+  "users": [],
+  "actions": [
+    {
+      "displayName": "todo-management Home",
+      "name": "todo-management-home-action",
+      "type": "custom",
+      "domain": "",
+      "context": "",
+      "customComponent": "/admin/core/todo-management/home",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": ""
+    },
+    {
+      "displayName": "Todo Item List Action",
+      "name": "todoItem-list-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "todoItem-list-view",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": "todoItem"
+    },
+    {
+      "displayName": "Todo Item Tree View Action",
+      "name": "todoItem-tree-action",
+      "type": "solid",
+      "domain": "",
+      "context": "",
+      "customComponent": "",
+      "customIsModal": true,
+      "serverEndpoint": "",
+      "viewUserKey": "todoItem-tree-view",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": "todoItem"
+    }
+  ],
+  "menus": [
+    {
+      "displayName": "Home",
+      "name": "todo-management-home-menu",
+      "sequenceNumber": 1,
+      "actionUserKey": "todo-management-home-action",
+      "moduleUserKey": "todo-management",
+      "parentMenuItemUserKey": ""
+    },
+    {
+      "displayName": "Todo Item",
+      "name": "todoItem-menu-item",
+      "sequenceNumber": 1,
+      "actionUserKey": "todoItem-list-action",
+      "moduleUserKey": "todo-management",
+      "parentMenuItemUserKey": ""
+    }
+  ],
+  "views": [
+    {
+      "name": "todoItem-list-view",
+      "displayName": "Todo Item",
+      "type": "list",
+      "context": "{}",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": "todoItem",
+      "layout": {
+        "type": "list",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "title"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "description"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "dueDate"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "priority"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "status"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "todoItem-form-view",
+      "displayName": "Todo Item",
+      "type": "form",
+      "context": "{}",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": "todoItem",
+      "layout": {
+        "type": "form",
+        "attrs": {
+          "name": "form-1",
+          "label": "Todo Item",
+          "className": "grid"
+        },
+        "children": [
+          {
+            "type": "sheet",
+            "attrs": {
+              "name": "sheet-1"
+            },
+            "children": [
+              {
+                "type": "row",
+                "attrs": {
+                  "name": "sheet-1"
+                },
+                "children": [
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-1",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "title"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "dueDate"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "status"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "attrs": {
+                      "name": "group-2",
+                      "label": "",
+                      "className": "col-12 sm:col-12 md:col-6 lg:col-6"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "description"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "attrs": {
+                          "name": "priority"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "todoItem-tree-view",
+      "displayName": "Todo Item",
+      "type": "tree",
+      "context": "{}",
+      "moduleUserKey": "todo-management",
+      "modelUserKey": "todoItem",
+      "layout": {
+        "type": "tree",
+        "attrs": {
+          "pagination": true,
+          "pageSizeOptions": [
+            10,
+            25,
+            50
+          ],
+          "enableGlobalSearch": true,
+          "create": true,
+          "edit": true,
+          "delete": true
+        },
+        "children": [
+          {
+            "type": "field",
+            "attrs": {
+              "name": "id"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "title"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "description"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "dueDate"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "priority"
+            }
+          },
+          {
+            "type": "field",
+            "attrs": {
+              "name": "status"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "emailTemplates": [],
+  "smsTemplates": [],
+  "mediaStorageProviders": [],
+  "securityRules": [],
+  "scheduledJobs": []
+}
